@@ -15,7 +15,7 @@ Requests a delegation reset for a Power Platform environment.
 Requests a delegation reset for the specified Power Platform environment.
 This allows changes such as updated DNS settings to take effect without unlinking the enterprise policy.
 The operation may take up to 100 seconds and causes minor downtime for environments sharing the same virtual network.
-You are prompted to confirm before the reset begins; use -Force to skip this prompt.
+You are prompted to confirm before the reset begins; use -Confirm:$false to skip this prompt.
 
 .OUTPUTS
 System.Boolean
@@ -38,9 +38,18 @@ Reset-NetworkDelegation -EnvironmentId "00000000-0000-0000-0000-000000000000" -R
 Previews a delegation reset for an environment in the US Government High cloud without sending the request.
 
 .EXAMPLE
-Reset-NetworkDelegation -EnvironmentId "00000000-0000-0000-0000-000000000000" -Force
+Reset-NetworkDelegation -EnvironmentId "00000000-0000-0000-0000-000000000000" -Confirm:$false
 
 Resets network delegation without prompting for confirmation.
+
+.NOTES
+If the reset fails due to concurrent usage, pause or lower calls to subnet delegation workloads before retrying.
+
+.LINK
+Disable-SubnetInjection
+
+.LINK
+Get-EnvironmentUsage
 #>
 function Reset-NetworkDelegation {
     [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
@@ -61,17 +70,10 @@ function Reset-NetworkDelegation {
         [PPEndpoint]$Endpoint = [PPEndpoint]::Prod,
 
         [Parameter(Mandatory=$false, HelpMessage="Force re-authentication instead of reusing an existing session.")]
-        [switch]$ForceAuth,
-
-        [Parameter(Mandatory=$false, HelpMessage="Reset network delegation without prompting for confirmation.")]
-        [switch]$Force
+        [switch]$ForceAuth
     )
 
     $ErrorActionPreference = "Stop"
-
-    if ($Force) {
-        $ConfirmPreference = 'None'
-    }
 
     $target = $EnvironmentId
     if ($Region) {

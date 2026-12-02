@@ -21,7 +21,7 @@ Describe 'Reset-NetworkDelegation Tests' {
     }
 
     It 'Returns true after sending a bodyless reset POST with the supplied region' {
-        $result = Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Force
+        $result = Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Confirm:$false
 
         $result | Should -BeTrue
         Should -Invoke Get-EnvironmentRegionFromCache -Times 0 -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
@@ -34,7 +34,7 @@ Describe 'Reset-NetworkDelegation Tests' {
     }
 
     It 'Uses the resolved environment region when region is omitted' {
-        $result = Reset-NetworkDelegation -EnvironmentId $script:environmentId -Endpoint usgovhigh -TenantId $script:tenantId -Force
+        $result = Reset-NetworkDelegation -EnvironmentId $script:environmentId -Endpoint usgovhigh -TenantId $script:tenantId -Confirm:$false
 
         $result | Should -BeTrue
         Should -Invoke Get-EnvironmentRegionFromCache -Times 1 -Exactly -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies" -ParameterFilter {
@@ -45,11 +45,11 @@ Describe 'Reset-NetworkDelegation Tests' {
         }
     }
 
-    It 'Does not authenticate or send a request with WhatIf and Force=<Force>' -ForEach @(
-        @{ Force = $false }
-        @{ Force = $true }
+    It 'Does not authenticate or send a request with WhatIf and Confirm=<Confirm>' -ForEach @(
+        @{ Confirm = $false }
+        @{ Confirm = $true }
     ) {
-        Reset-NetworkDelegation -EnvironmentId $script:environmentId -WhatIf -Force:$Force
+        Reset-NetworkDelegation -EnvironmentId $script:environmentId -WhatIf -Confirm:$Confirm
 
         Should -Invoke Connect-Azure -Times 0 -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
         Should -Invoke Get-EnvironmentRegionFromCache -Times 0 -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
@@ -64,27 +64,27 @@ Describe 'Reset-NetworkDelegation Tests' {
             }
         } -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
 
-        Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Force | Should -BeTrue
+        Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Confirm:$false | Should -BeTrue
     }
 
     It 'Does not send the reset when region lookup fails' {
         Mock Get-EnvironmentRegionFromCache { throw "Region lookup failed" } -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
 
-        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Force } | Should -Throw "*Region lookup failed*"
+        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Confirm:$false } | Should -Throw "*Region lookup failed*"
         Should -Invoke Send-Request -Times 0 -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
     }
 
     It 'Does not send the reset when region lookup returns no region' {
         Mock Get-EnvironmentRegionFromCache { return "" } -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
 
-        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Force } | Should -Throw "*Failed to resolve the environment region*"
+        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Confirm:$false } | Should -Throw "*Failed to resolve the environment region*"
         Should -Invoke Send-Request -Times 0 -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
     }
 
     It 'Stops without sending a request when authentication fails' {
         Mock Connect-Azure { return $false } -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
 
-        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Force } | Should -Throw "*Failed to connect to Azure*"
+        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Confirm:$false } | Should -Throw "*Failed to connect to Azure*"
         Should -Invoke Send-Request -Times 0 -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
     }
 
@@ -94,7 +94,7 @@ Describe 'Reset-NetworkDelegation Tests' {
     ) {
         Mock Send-Request { throw $Message } -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
 
-        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Force } | Should -Throw -ExpectedMessage $Message
+        { Reset-NetworkDelegation -EnvironmentId $script:environmentId -Region "westus" -Confirm:$false } | Should -Throw -ExpectedMessage $Message
         Should -Invoke Send-Request -Times 1 -Exactly -ModuleName "Microsoft.PowerPlatform.EnterprisePolicies"
     }
 }

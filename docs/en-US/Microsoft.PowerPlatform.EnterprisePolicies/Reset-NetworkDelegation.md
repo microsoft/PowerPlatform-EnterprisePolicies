@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 11/25/2026
+ms.date: 12/02/2026
 PlatyPS schema version: 2024-05-01
 title: Reset-NetworkDelegation
 ---
@@ -21,19 +21,20 @@ Requests a delegation reset for a Power Platform environment.
 
 ```
 Reset-NetworkDelegation [-EnvironmentId] <string> [[-Region] <string>] [[-TenantId] <string>]
- [[-Endpoint] <PPEndpoint>] [-ForceAuth] [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
+ [[-Endpoint] <PPEndpoint>] [-ForceAuth] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
 
-None.
+This cmdlet has the following aliases,
+  {{Insert list of aliases}}
 
 ## DESCRIPTION
 
 Requests a delegation reset for the specified Power Platform environment.
 This allows changes such as updated DNS settings to take effect without unlinking the enterprise policy.
 The operation may take up to 100 seconds and causes minor downtime for environments sharing the same virtual network.
-You are prompted to confirm before the reset begins; use -Force to skip this prompt.
+You are prompted to confirm before the reset begins; use -Confirm:$false to skip this prompt.
 
 ## EXAMPLES
 
@@ -57,7 +58,7 @@ Previews a delegation reset for an environment in the US Government High cloud w
 
 ### EXAMPLE 4
 
-Reset-NetworkDelegation -EnvironmentId "00000000-0000-0000-0000-000000000000" -Force
+Reset-NetworkDelegation -EnvironmentId "00000000-0000-0000-0000-000000000000" -Confirm:$false
 
 Resets network delegation without prompting for confirmation.
 
@@ -119,27 +120,6 @@ ParameterSets:
 - Name: (All)
   Position: 0
   IsRequired: true
-  ValueFromPipeline: false
-  ValueFromPipelineByPropertyName: false
-  ValueFromRemainingArguments: false
-DontShow: false
-AcceptedValues: []
-HelpMessage: ''
-```
-
-### -Force
-
-Reset network delegation without prompting for confirmation.
-
-```yaml
-Type: System.Management.Automation.SwitchParameter
-DefaultValue: False
-SupportsWildcards: false
-Aliases: []
-ParameterSets:
-- Name: (All)
-  Position: Named
-  IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false
   ValueFromRemainingArguments: false
@@ -246,15 +226,16 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ### System.Boolean
 
-Returns `$true` when the reset completes successfully.
+Returns $true when the reset completes successfully.
+
+{{ Fill in the Description }}
 
 ## NOTES
 
 If the reset fails due to concurrent usage, pause or lower calls to subnet delegation workloads before retrying.
 
+
 ## RELATED LINKS
 
-[Disable-SubnetInjection](Disable-SubnetInjection.md)
-
-[Get-EnvironmentUsage](Get-EnvironmentUsage.md)
-
+- [Disable-SubnetInjection]()
+- [Get-EnvironmentUsage]()
