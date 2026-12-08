@@ -12,10 +12,10 @@ NO TECHNICAL SUPPORT IS PROVIDED. YOU MAY NOT DISTRIBUTE THIS CODE UNLESS YOU HA
 Requests a delegation reset for a Power Platform environment.
 
 .DESCRIPTION
-Requests a delegation reset for the specified Power Platform environment.
+The Reset-NetworkDelegation cmdlet requests a delegation reset for the specified Power Platform environment.
 This allows changes such as updated DNS settings to take effect without unlinking the enterprise policy.
-The operation may take up to 100 seconds and causes minor downtime for environments sharing the same virtual network.
-You are prompted to confirm before the reset begins; use -Confirm:$false to skip this prompt.
+The operation might take up to 100 seconds and cause minor downtime for environments sharing the same virtual network.
+You are prompted to confirm before the reset begins. Use -Confirm:$false to skip this prompt.
 
 .OUTPUTS
 System.Boolean
