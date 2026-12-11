@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 12/02/2026
+ms.date: 12/09/2026
 PlatyPS schema version: 2024-05-01
 title: Reset-NetworkDelegation
 ---
@@ -31,10 +31,11 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-Requests a delegation reset for the specified Power Platform environment.
+The Reset-NetworkDelegation cmdlet requests a delegation reset for the specified Power Platform environment.
 This allows changes such as updated DNS settings to take effect without unlinking the enterprise policy.
-The operation may take up to 100 seconds and causes minor downtime for environments sharing the same virtual network.
-You are prompted to confirm before the reset begins; use -Confirm:$false to skip this prompt.
+The operation might take up to 100 seconds and cause minor downtime for environments sharing the same virtual network.
+You are prompted to confirm before the reset begins.
+Use -Confirm:$false to skip this prompt.
 
 ## EXAMPLES
 

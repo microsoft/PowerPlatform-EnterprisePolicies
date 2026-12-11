@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 08/02/2026
+ms.date: 12/09/2026
 PlatyPS schema version: 2024-05-01
 title: New-PPAuthorizationApplication
 ---
@@ -13,7 +13,7 @@ title: New-PPAuthorizationApplication
 
 ## SYNOPSIS
 
-Creates or updates an Azure AD application registration and service principal for Power Platform Authorization.
+Creates or updates an Microsoft Entra ID application registration and service principal for Power Platform authorization.
 
 ## SYNTAX
 
@@ -32,12 +32,12 @@ This cmdlet has the following aliases,
 ## DESCRIPTION
 
 This cmdlet creates a public client application (app registration) and its associated service principal
-in Azure AD with the required API permissions for Power Platform Authorization operations.
+in Microsoft Entra ID with the required API permissions for Power Platform authorization operations.
 The application
 is configured as a single-tenant app with delegated permissions for Authorization.RoleAssignments.Read
 and Authorization.RoleAssignments.Write.
 
-If an application with the specified display name already exists, the cmdlet will prompt you to use
+If an application with the specified display name already exists, the cmdlet prompts you to use
 Test-PPAuthorizationApplication to verify the configuration, or use the -Update switch to update the
 existing application with the required settings.
 

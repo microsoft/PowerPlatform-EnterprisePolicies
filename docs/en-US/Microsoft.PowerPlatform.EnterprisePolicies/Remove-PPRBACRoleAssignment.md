@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 08/02/2026
+ms.date: 12/09/2026
 PlatyPS schema version: 2024-05-01
 title: Remove-PPRBACRoleAssignment
 ---
@@ -13,7 +13,7 @@ title: Remove-PPRBACRoleAssignment
 
 ## SYNOPSIS
 
-Removes a Power Platform RBAC role assignment.
+Removes a Power Platform role-based access control (RBAC) role assignment.
 
 ## SYNTAX
 
@@ -51,11 +51,11 @@ This cmdlet removes a role assignment by its ID.
 The scope can be at the tenant,
 environment, or environment group level.
 
-If -ClientId is not specified, the cmdlet uses the cached ClientId from a previous call to
+If -ClientId isn't specified, the cmdlet uses the cached ClientId from a previous call to
 New-PPAuthorizationApplication or any Power Platform RBAC cmdlet that was given -ClientId explicitly.
-When -ClientId is provided, it is stored in the cache for future use.
+When -ClientId is provided, it's stored in the cache for future use.
 
-Returns $true if the role assignment was deleted, $false if it was not found.
+Returns $true if the role assignment was deleted, $false if it wasn't found.
 
 ## EXAMPLES
 
