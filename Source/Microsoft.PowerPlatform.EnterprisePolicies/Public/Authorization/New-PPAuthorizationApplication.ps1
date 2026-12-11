@@ -9,7 +9,7 @@ NO TECHNICAL SUPPORT IS PROVIDED. YOU MAY NOT DISTRIBUTE THIS CODE UNLESS YOU HA
 
 <#
 .SYNOPSIS
-Creates or updates an Microsoft Entra ID application registration and service principal for Power Platform authorization.
+Creates or updates a Microsoft Entra ID application registration and service principal for Power Platform authorization.
 
 .DESCRIPTION
 This cmdlet creates a public client application (app registration) and its associated service principal

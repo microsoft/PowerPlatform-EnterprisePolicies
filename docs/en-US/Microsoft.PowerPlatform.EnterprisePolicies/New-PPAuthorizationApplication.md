@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 12/09/2026
+ms.date: 12/10/2026
 PlatyPS schema version: 2024-05-01
 title: New-PPAuthorizationApplication
 ---
@@ -13,7 +13,7 @@ title: New-PPAuthorizationApplication
 
 ## SYNOPSIS
 
-Creates or updates an Microsoft Entra ID application registration and service principal for Power Platform authorization.
+Creates or updates a Microsoft Entra ID application registration and service principal for Power Platform authorization.
 
 ## SYNTAX
 
