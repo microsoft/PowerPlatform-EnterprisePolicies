@@ -147,6 +147,8 @@ function Enable-SubnetInjection {
 
     if ($environmentLocation -ine $policyLocation) {
         if( ($environmentLocation -eq "unitedstates" -and $policyLocation -eq "unitedstateseuap") -or
+            ($environmentLocation -eq "unitedstates" -and $policyLocation -eq "centraluseuap") -or
+            ($environmentLocation -eq "unitedstates" -and $policyLocation -eq "eastus2euap") -or
             ($environmentLocation -eq "unitedkingdom" -and $policyLocation -eq "uk") -or
             ($environmentLocation -eq "unitedarabemirates" -and $policyLocation -eq "uae") -or 
             ($environmentLocation -eq "usgovhigh" -and $policyLocation -eq "usgov") -or
