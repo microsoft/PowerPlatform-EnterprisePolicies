@@ -35,6 +35,35 @@ $SupportedVnetLocations.Add("usdod", "usdodeast|usdodcentral")
 
 <#
 .SYNOPSIS
+Resolves a built-in or locally configured VNet location mapping.
+#>
+function Get-SupportedVnetLocationMapping
+{
+    param (
+        [Parameter(Mandatory)]
+        [ValidateNotNullOrEmpty()]
+        [string] $PowerPlatformRegion
+    )
+
+    $ErrorActionPreference = "Stop"
+
+    if ($SupportedVnetLocations.ContainsKey($PowerPlatformRegion)) {
+        return $SupportedVnetLocations[$PowerPlatformRegion]
+    }
+
+    $mapping = (Get-CachedConfiguration -Name "CustomVnetLocations").$PowerPlatformRegion
+    if ($null -ne $mapping) {
+        if ($mapping -isnot [string] -or $mapping -notmatch '^[a-z0-9]+(\|[a-z0-9]+)?(;[a-z0-9]+(\|[a-z0-9]+)?)*$') {
+            throw "Invalid CustomVnetLocations mapping for '$PowerPlatformRegion'. Use a single Azure region or region pairs in the format 'regiona|regionb;regionc|regiond'."
+        }
+        return $mapping
+    }
+
+    throw "The PowerPlatform region [$PowerPlatformRegion] is not supported. The supported enterprise policy locations are $($SupportedVnetLocations.Keys -join ","). Configure additional locations using Set-PPModuleConfiguration -Name CustomVnetLocations."
+}
+
+<#
+.SYNOPSIS
 Checks if a Power Platform region requires two VNets in paired Azure regions.
 #>
 function Test-PowerPlatformRegionRequiresPair
@@ -45,8 +74,7 @@ function Test-PowerPlatformRegionRequiresPair
         [string] $PowerPlatformRegion
     )
 
-    Assert-PowerPlatformRegionIsSupported -PowerPlatformRegion $PowerPlatformRegion
-    $vnetLocationsAllowed = $SupportedVnetLocations[$PowerPlatformRegion].Split(";") | ForEach-Object { $_.Split("|") }
+    $vnetLocationsAllowed = (Get-SupportedVnetLocationMapping -PowerPlatformRegion $PowerPlatformRegion).Split(";") | ForEach-Object { $_.Split("|") }
     return $vnetLocationsAllowed.Count -gt 1
 }
 
@@ -65,8 +93,7 @@ function Assert-AzureRegionIsSupported
         [string] $AzureRegion
     )
 
-    Assert-PowerPlatformRegionIsSupported -PowerPlatformRegion $PowerPlatformRegion
-    $vnetLocationsAllowed = $SupportedVnetLocations[$PowerPlatformRegion].Split(";") | ForEach-Object { $_.Split("|") }
+    $vnetLocationsAllowed = (Get-SupportedVnetLocationMapping -PowerPlatformRegion $PowerPlatformRegion).Split(";") | ForEach-Object { $_.Split("|") }
     if (-not($vnetLocationsAllowed.Contains($AzureRegion)))
     {
         throw "The location $AzureRegion is not supported for enterprise policy location $PowerPlatformRegion. The supported vnet location for the enterprise policy location are $($vnetLocationsAllowed -join ",")"
@@ -84,10 +111,7 @@ function Assert-PowerPlatformRegionIsSupported
         [string] $PowerPlatformRegion
     )
 
-    if(-not($SupportedVnetLocations.ContainsKey($PowerPlatformRegion)))
-    {
-        throw "The PowerPlatform region [$PowerPlatformRegion] is not supported. The supported enterprise policy locations are $($SupportedVnetLocations.Keys -join ",")`n"
-    }
+    $null = Get-SupportedVnetLocationMapping -PowerPlatformRegion $PowerPlatformRegion
 }
 
 <#
@@ -102,8 +126,7 @@ function Get-SupportedVnetRegionsForPowerPlatformRegion
         [string] $PowerPlatformRegion
     )
 
-    Assert-PowerPlatformRegionIsSupported -PowerPlatformRegion $PowerPlatformRegion
-    return $SupportedVnetLocations[$PowerPlatformRegion].Split(";") | ForEach-Object { $_.Split("|") }
+    return (Get-SupportedVnetLocationMapping -PowerPlatformRegion $PowerPlatformRegion).Split(";") | ForEach-Object { $_.Split("|") }
 }
 
 <#
@@ -154,7 +177,7 @@ function Assert-RegionPairing {
     }
     $vnetRegion1 = $VnetInformation[0].VnetResource.Location
     $vnetRegion2 = $VnetInformation[1].VnetResource.Location
-    $vnetPairsAllowed = $SupportedVnetLocations[$PowerPlatformRegion].Split(";")
+    $vnetPairsAllowed = (Get-SupportedVnetLocationMapping -PowerPlatformRegion $PowerPlatformRegion).Split(";")
 
     foreach ($pair in $vnetPairsAllowed) {
         $regions = $pair.Split("|")

@@ -7,6 +7,60 @@ Describe 'VnetValidations Tests' {
         BeforeAll{
             Mock Write-Host {}
         }
+
+        Context 'Locally configured VNet locations' {
+            BeforeAll {
+                Mock Get-CachedConfiguration {
+                    return [PSCustomObject]@{
+                        customlocation = "regiona|regionb;regionc|regiond"
+                        customsinglelocation = "regiona"
+                        unitedstates = "regiona"
+                    }
+                } -ParameterFilter { $Name -eq "CustomVnetLocations" }
+            }
+
+            It 'Uses custom mappings for region and pair validation' {
+                { Assert-PowerPlatformRegionIsSupported -PowerPlatformRegion "customlocation" } | Should -Not -Throw
+                Get-SupportedVnetRegionsForPowerPlatformRegion -PowerPlatformRegion "customlocation" |
+                    Should -Be @("regiona", "regionb", "regionc", "regiond")
+                Test-PowerPlatformRegionRequiresPair -PowerPlatformRegion "customlocation" | Should -Be $true
+                { Assert-AzureRegionIsSupported -PowerPlatformRegion "customlocation" -AzureRegion "regiona" } | Should -Not -Throw
+                { Assert-AzureRegionIsSupported -PowerPlatformRegion "customlocation" -AzureRegion "otherregion" } | Should -Throw "*not supported*"
+
+                $vnets = @(
+                    [VnetInformation]::new([PSCustomObject]@{ Location = "regiona" }, "subnet1"),
+                    [VnetInformation]::new([PSCustomObject]@{ Location = "regionb" }, "subnet2")
+                )
+                { Assert-RegionPairing -VnetInformation $vnets -PowerPlatformRegion "customlocation" } | Should -Not -Throw
+
+                $vnets[1].VnetResource.Location = "regionc"
+                { Assert-RegionPairing -VnetInformation $vnets -PowerPlatformRegion "customlocation" } | Should -Throw "*not a supported pair*"
+            }
+
+            It 'Supports a configured single-region location without requiring a pair' {
+                Test-PowerPlatformRegionRequiresPair -PowerPlatformRegion "customsinglelocation" | Should -Be $false
+                { Assert-AzureRegionIsSupported -PowerPlatformRegion "customsinglelocation" -AzureRegion "regiona" } | Should -Not -Throw
+            }
+
+            It 'Preserves built-in mappings when custom configuration contains the same key' {
+                Get-SupportedVnetRegionsForPowerPlatformRegion -PowerPlatformRegion "unitedstates" |
+                    Should -Be @("eastus", "westus", "centralus", "eastus2")
+            }
+
+            It 'Rejects malformed custom mapping <Mapping>' -TestCases @(
+                @{ Mapping = "" }
+                @{ Mapping = "regiona|" }
+                @{ Mapping = "regiona;;regionb" }
+                @{ Mapping = "regiona|regionb|regionc" }
+                @{ Mapping = @("regiona", "regionb") }
+            ) {
+                param($Mapping)
+                Mock Get-CachedConfiguration { return @{ customlocation = $Mapping } } -ParameterFilter { $Name -eq "CustomVnetLocations" }
+
+                { Get-SupportedVnetRegionsForPowerPlatformRegion -PowerPlatformRegion "customlocation" } |
+                    Should -Throw "*Invalid CustomVnetLocations mapping*"
+            }
+        }
         
         Context 'Testing Assert-AzureRegionIsSupported'{
             It 'Throws an error for unsupported Azure region' {

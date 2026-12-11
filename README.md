@@ -97,6 +97,19 @@ Get-PPModuleConfiguration -Name CustomEndpoints
 
 `Enable-SubnetInjection` and `Enable-Identity` select Azure and Power Platform clouds independently. As with Gov and China, specify both matching `-Endpoint` and `-AzureEnvironment` parameters; selecting an endpoint does not change the Azure environment automatically.
 
+#### 3. Configure additional VNet locations when needed
+
+For locations without a built-in VNet mapping, configure actual cloud-specific values locally (these names are placeholders):
+
+```powershell
+Set-PPModuleConfiguration -Name CustomVnetLocations -Value @{
+    customlocation = "regiona|regionb;regionc|regiond"
+    customsinglelocation = "regiona"
+}
+```
+
+Use `|` between paired Azure regions and `;` between alternative pairs. A single region requires one VNet. Built-in mappings remain unchanged. Settings persist across sessions; the command replaces all custom mappings, so include every custom location you need.
+
 ### Forcing re-authentication
 
 By default, the powershell module will attempt to reuse an existing Azure session if one is available. If you want to manually choose which account to use instead of letting the module automatically select one, you can pass the `-ForceAuth` switch to any of the cmdlets:
