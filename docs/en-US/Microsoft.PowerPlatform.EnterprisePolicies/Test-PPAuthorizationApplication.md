@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 08/02/2026
+ms.date: 12/09/2026
 PlatyPS schema version: 2024-05-01
 title: Test-PPAuthorizationApplication
 ---
@@ -13,7 +13,7 @@ title: Test-PPAuthorizationApplication
 
 ## SYNOPSIS
 
-Tests that an Azure AD application is correctly configured for Power Platform Authorization.
+Tests that a Microsoft Entra ID application is correctly configured for Power Platform authorization.
 
 ## SYNTAX
 
@@ -31,13 +31,13 @@ This cmdlet has the following aliases,
 
 ## DESCRIPTION
 
-This cmdlet validates that an Azure AD application registration exists and is properly configured
-for Power Platform Authorization operations.
+This cmdlet validates that a Microsoft Entra ID application registration exists and is properly configured
+for Power Platform authorization operations.
 It checks:
-- The application exists in Azure AD
-- The application has the required API permissions configured (Authorization.RoleAssignments.Read and Write)
+- The application exists in Microsoft Entra ID.
+- The application has the required API permissions configured (Authorization.RoleAssignments.Read and Write).
 - The application is configured as a public client
-- The application has http://localhost configured as a redirect URI
+- The application has http://localhost configured as a redirect URI.
 
 ## EXAMPLES
 

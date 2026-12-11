@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 08/02/2026
+ms.date: 12/09/2026
 PlatyPS schema version: 2024-05-01
 title: New-PPRBACRoleAssignment
 ---
@@ -13,7 +13,7 @@ title: New-PPRBACRoleAssignment
 
 ## SYNOPSIS
 
-Creates a Power Platform RBAC role assignment.
+Creates a Power Platform role-based access control (RBAC) role assignment.
 
 ## SYNTAX
 
@@ -53,12 +53,12 @@ permissions via Power Platform RBAC.
 The role can be scoped at the tenant,
 environment, or environment group level.
 
-If -ClientId is not specified, the cmdlet uses the cached ClientId from a previous call to
+If -ClientId isn't specified, the cmdlet uses the cached ClientId from a previous call to
 New-PPAuthorizationApplication or any Power Platform RBAC cmdlet that was given -ClientId explicitly.
 When -ClientId is provided, it is stored in the cache for future use.
 
 The Role parameter accepts the role definition name as returned by the Power Platform
-Authorization API (e.g., "Power Platform Reader").
+Authorization API, such as "Power Platform Reader".
 Use -RefreshRoles to update the
 cached list of available roles.
 
