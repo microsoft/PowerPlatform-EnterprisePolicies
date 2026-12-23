@@ -4,7 +4,7 @@ external help file: Microsoft.PowerPlatform.EnterprisePolicies-Help.xml
 HelpUri: ''
 Locale: en-US
 Module Name: Microsoft.PowerPlatform.EnterprisePolicies
-ms.date: 08/02/2026
+ms.date: 12/09/2026
 PlatyPS schema version: 2024-05-01
 title: Get-PPModuleConfiguration
 ---
@@ -34,7 +34,7 @@ The Get-PPModuleConfiguration cmdlet returns configuration values persisted in t
 configuration file.
 When called without a name, it returns the entire configuration container.
 When a
-name is provided, it returns the value stored under that name, or $null when the name is not set.
+name is provided, it returns the value stored under that name, or $null when the name isn't set.
 
 ## EXAMPLES
 
@@ -48,7 +48,7 @@ Returns every stored module configuration value.
 
 Get-PPModuleConfiguration -Name "ServicePrincipalAuth"
 
-Returns the stored service principal authentication configuration, or $null when it has not been set.
+Returns the stored service principal authentication configuration, or $null when it hasn't been set.
 
 ## PARAMETERS
 
